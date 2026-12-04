@@ -145,6 +145,7 @@ FAMILIES_BODY = intro("For parents and caregivers", "Support for the moments tha
 <section class="section wrap two-column"><div><p class="eyebrow">What we can explore</p><h2>Everyday questions about development and family life.</h2></div><div><ul class="service-list"><li>Emotional development and co-regulation</li><li>Daily routines, transitions and sleep-related routines</li><li>Age-appropriate behaviour guidance</li><li>Communication, interaction and play</li><li>Preparing for childcare or school transitions</li><li>Participation, belonging and inclusion</li></ul></div></section>
 <figure class="photo-panel wrap"><img src="../assets/images/family-play-support.webp" width="1400" height="933" alt="Caregiver and young child exploring wooden blocks and stacking materials together" loading="lazy"></figure>
 <section class="section wrap"><p class="eyebrow">What to expect</p><h2>A collaborative, practical process.</h2><ol class="cards three steps"><li class="card"><span class="value-number">01</span><h3>Share the concern</h3><p>Describe what you are seeing, what matters most and what you have already tried.</p></li><li class="card"><span class="value-number">02</span><h3>Build understanding</h3><p>Consider development, relationships, routines, communication and the surrounding environment.</p></li><li class="card"><span class="value-number">03</span><h3>Plan next steps</h3><p>Leave with realistic strategies, useful resources and referral guidance when needed.</p></li></ol></section>
+<section class="section wrap"><div class="section-heading"><div><p class="eyebrow">Monthly family resource</p><h2>Early Years Matter.</h2></div><p>Short, practical early-years guidance for families, with a growing archive of downloadable resources by Mary Aliu, RECE.</p></div><div class="cards two"><article class="card card-cream"><p class="eyebrow">December 2026 · Latest</p><h3>Making the Season Special</h3><p>Simple ways to make the festive season meaningful through traditions, participation, giving and time together.</p><a class="text-link" href="../early-years-matter/">Open the resource library <span aria-hidden="true">→</span></a></article><article class="card card-sage"><p class="eyebrow">November 2026</p><h3>Transitions Without Tears</h3><p>Five practical strategies for helping young children move from one activity to the next.</p><a class="text-link" href="../early-years-matter/">Browse all issues <span aria-hidden="true">→</span></a></article></div></section>
 {cta('../', 'You do not have to figure it out alone.')}
 """
 
@@ -230,13 +231,15 @@ PAGES["404.html"] = render("", "Page not found", "The requested Stars Haven Acad
 
 def write_pages() -> None:
     for old_page in SITE.rglob("*.html"):
+        if old_page.relative_to(SITE).as_posix() == "early-years-matter/index.html":
+            continue
         old_page.unlink()
     for relative_path, content in PAGES.items():
         destination = SITE / relative_path
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(content, encoding="utf-8")
     (SITE / "_redirects").write_text("/home  /  301!\n/home/  /  301!\n/book  /book-a-consultation/  301!\n/book/  /book-a-consultation/  301!\n/programs  /services/  301!\n/programs/  /services/  301!\n/enrolment-waitlist  /childcare/#pre-enrolment-form  301!\n/enrolment-waitlist/  /childcare/#pre-enrolment-form  301!\n/licensing-journey  /childcare/  301!\n/licensing-journey/  /childcare/  301!\n/thank-you  /childcare-thank-you/  301!\n/thank-you/  /childcare-thank-you/  301!\n", encoding="utf-8")
-    public_paths = ["", "about/", "services/", "families/", "professionals/", "book-a-consultation/", "childcare/", "contact/", "privacy/"]
+    public_paths = ["", "about/", "services/", "families/", "early-years-matter/", "professionals/", "book-a-consultation/", "childcare/", "contact/", "privacy/"]
     sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     sitemap += "".join(f"  <url><loc>{WEBSITE_URL}/{path}</loc></url>\n" for path in public_paths)
     sitemap += "</urlset>\n"
