@@ -74,6 +74,9 @@ def render(active: str, title: str, description: str, body: str, directory: str 
     prefix = "../" if directory else "./"
     canonical_path = canonical_path if canonical_path is not None else (f"{directory}/" if directory else "")
     canonical_url = f"{WEBSITE_URL}/{canonical_path}"
+    person_schema = ''
+    if active == "about":
+        person_schema = f'<script type="application/ld+json">{{"@context":"https://schema.org","@type":"Person","name":"Mary Aliu","jobTitle":"Registered Early Childhood Educator","url":"{WEBSITE_URL}/about/","worksFor":{{"@type":"Organization","name":"Stars Haven Academy","url":"{WEBSITE_URL}"}}}}</script>'
     return f"""<!doctype html>
 <html lang="en-CA">
 <head>
@@ -94,6 +97,7 @@ def render(active: str, title: str, description: str, body: str, directory: str 
   <link rel="icon" type="image/svg+xml" href="{prefix}assets/favicon.svg">
   <link rel="stylesheet" href="{prefix}assets/style.css">
   <script src="{prefix}assets/site.js" defer></script>
+  {person_schema}
 </head>
 <body>
 {header(active, prefix)}
@@ -214,7 +218,7 @@ CHILDCARE_THANK_YOU_BODY = intro("Childcare enquiry received", "Thank you for ge
 
 PAGES = {
     "index.html": render("home", "Family and early years support", "Stars Haven Academy provides practical, evidence-informed support to parents and early-learning professionals.", HOME_BODY),
-    "about/index.html": render("about", "About Stars Haven Academy", "Meet Mary Aliu, RECE, founder of Stars Haven Academy and Family & Early Years Partner.", ABOUT_BODY, "about"),
+    "about/index.html": render("about", "Mary Aliu, RECE | Founder of Stars Haven Academy", "Meet Mary Aliu, RECE, founder of Stars Haven Academy and Family & Early Years Partner.", ABOUT_BODY, "about"),
     "services/index.html": render("services", "Family and early years services", "Explore consultation, observation, coaching, workshops and referral support from Stars Haven Academy.", SERVICES_BODY, "services"),
     "families/index.html": render("families", "Support for families", "Practical early-years consultation and coaching for parents and caregivers.", FAMILIES_BODY, "families"),
     "professionals/index.html": render("professionals", "Support for early-learning professionals", "Reflective consultation, observation and learning for early-years professionals and teams.", PROFESSIONALS_BODY, "professionals"),
